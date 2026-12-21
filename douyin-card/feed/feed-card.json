@@ -1,0 +1,25 @@
+{
+  "AppID": "tte66690db781197bb01",
+  "CardAppID": "ttc660b0dd5817b7bb22",
+  "PlanName": "信息流推荐 - 塞尔达刮刮卡",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7721693002657336064_ext/imagex-q75/49d01f0fdb1c.png",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7721693002657336064_ext/f47f7a351e2a.mp3",
+  "Button": "前往落地页",
+  "RecommendReasonPrefix": "塞尔达",
+  "RecommendReasonSuffix": "刮刮卡",
+  "PrimaryColor": "#1f2b51",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://m.zjbyte.net/share/douyin/?token=ODY3M0VFQkFGOTMxNzZqdmp5bjhl&share_channel=copy"
+    }
+  ],
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}

@@ -1,0 +1,100 @@
+.album-root {
+  background: #f6f2e6;
+}
+
+.album-hero {
+  background: radial-gradient(120% 70% at 50% 0%, #2b3b74 0%, #16203f 60%, #0c1229 100%);
+}
+
+.album-kicker {
+  color: #e8c97a;
+  letter-spacing: 0.3em;
+  font-family: Georgia, serif;
+}
+
+.album-title {
+  letter-spacing: 0.08em;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+  text-shadow: 0 2px 18px rgba(232, 185, 49, 0.35);
+}
+
+.album-num {
+  font-family: Georgia, serif;
+}
+
+.album-today-tag {
+  background: #e8b931;
+  color: #1b1f2e;
+}
+
+.album-name {
+  color: #f2c94c;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+}
+
+.album-fade {
+  background: linear-gradient(180deg, #0c1229 0%, #f6f2e6 100%);
+}
+
+.album-bar {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(232, 185, 49, 0.45);
+}
+
+.album-bar-fill {
+  background: linear-gradient(90deg, #b8862b 0%, #f2c94c 60%, #ffe58a 100%);
+}
+
+.album-lock {
+  aspect-ratio: 3 / 4;
+  background: #ece6d4;
+}
+
+.album-lock-q {
+  color: #a8a08a;
+  font-family: Georgia, serif;
+}
+
+.album-paper {
+  background: #f6f2e6;
+}
+
+.album-chip {
+  background: #ffffff;
+  color: #5d6478;
+  border: 1px solid #dfd6bd;
+}
+
+.album-chip-on {
+  background: #16203f;
+  color: #f2c94c;
+  border: 1px solid #16203f;
+}
+
+.album-game-head {
+  border-left-width: 6px;
+  border-left-style: solid;
+}
+
+.album-cover {
+  width: 5.5rem;
+  height: 7.3rem;
+  border: 1px solid #e8b931;
+}
+
+.album-game-title,
+.album-char-name {
+  color: #1b1f2e;
+  font-family: "Songti SC", "Noto Serif SC", serif;
+}
+
+.album-sketch {
+  background: #efe6cf;
+  color: #8a6a1a;
+  border: 1px solid #d9c38a;
+}
+
+.album-today-mini {
+  background: #e8b931;
+  color: #1b1f2e;
+}
