@@ -7,6 +7,6 @@
 - `frames/`：每部作品的专属卡框。
   - `边框提示词.md`：20 部作品的 Gemini 提示词。
   - `gemini-raw/`：Gemini 原图，命名为 `<作品id>.jpeg`（oot、mm、ph、eow）。
-  - `<作品id>.png`：抠好中间窗口和名牌的透明卡框。
+- `card/frames/<作品id>.webp`：抠好中间窗口的透明卡框，页面直接使用。
 
 在线预览：https://claude.ai/artifact/Tso2MqjTjsfBDiN9DVb6Um
