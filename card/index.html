@@ -422,7 +422,7 @@ function newCard(){
  cv.classList.remove('done');paintFoil();$('hint').textContent='按住卡片来回涂抹，刮开一半就会揭晓';
 }
 function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-function scratch(p){scrSound();ctx.beginPath();ctx.moveTo(...(last||p));ctx.lineTo(...p);ctx.stroke();last=p;if(++moves%8===0)check()}
+function scratch(p){scrSound(last?Math.hypot(p[0]-last[0],p[1]-last[1]):0);ctx.beginPath();ctx.moveTo(...(last||p));ctx.lineTo(...p);ctx.stroke();last=p;if(++moves%8===0)check()}
 function check(){
  const {width:w,height:h}=cv,data=ctx.getImageData(0,0,w,h).data;let clear=0,n=0;
  for(let i=3;i<data.length;i+=4*37){n++;if(data[i]<40)clear++}
@@ -468,8 +468,18 @@ let AC=null,bgm=null,noiseBuf=null;
 const ac=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noiseBuf=b}if(AC.state==='suspended')AC.resume();return AC};
 const hz=m=>440*2**((m-69)/12);
 function tone(m,t,len,type='triangle',vol=.08,dest){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(dest||a.destination);o.start(t);o.stop(t+len+.05)}
-let lastScr=0;
-function scrSound(){if(!AC||!bgmWanted&&!audioOk)return;const a=AC,now=a.currentTime;if(now-lastScr<.06)return;lastScr=now;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=2500+Math.random()*1500;g.gain.value=.05;s.connect(f).connect(g).connect(a.destination);s.start(now,0,.07)}
+/* 刮纸声：持续的纸面摩擦噪声，音量和亮度跟随手指速度，停手即止 */
+let paper=null,paperStop=0;
+function paperBuf(a){const n=a.sampleRate*2,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);let env=0,tgt=.6,lp=0,cnt=0;
+ for(let i=0;i<n;i++){if(--cnt<=0){cnt=a.sampleRate*(.004+Math.random()*.018);tgt=.25+Math.random()*.9}env+=(tgt-env)*.004;
+  const w=Math.random()*2-1;lp+=(w-lp)*.55;let v=(w*.6+lp*.4)*env;if(Math.random()<.0009)v+=(Math.random()<.5?-1:1)*(.6+Math.random()*.6);d[i]=v}
+ return b}
+function paperInit(){const a=AC,src=a.createBufferSource(),hp=a.createBiquadFilter(),pk=a.createBiquadFilter(),lp=a.createBiquadFilter(),g=a.createGain();
+ src.buffer=paperBuf(a);src.loop=true;hp.type='highpass';hp.frequency.value=700;hp.Q.value=.5;pk.type='peaking';pk.frequency.value=2600;pk.Q.value=.8;pk.gain.value=5;
+ lp.type='lowpass';lp.frequency.value=5200;lp.Q.value=.4;g.gain.value=0;src.connect(hp).connect(pk).connect(lp).connect(g).connect(a.destination);src.start();paper={g,pk,lp}}
+function scrSound(v){if(!AC||!bgmWanted&&!audioOk)return;if(!paper)paperInit();const t=AC.currentTime,sp=Math.min(1,v/26);
+ paper.g.gain.setTargetAtTime(.05+.17*sp,t,.015);paper.lp.frequency.setTargetAtTime(3600+3400*sp,t,.03);paper.pk.frequency.setTargetAtTime(2000+1600*sp+Math.random()*300,t,.03);
+ clearTimeout(paperStop);paperStop=setTimeout(()=>paper.g.gain.setTargetAtTime(0,AC.currentTime,.03),70)}
 function chime(){if(!audioOk)return;const t=ac().currentTime;[74,78,81,86,90].forEach((m,i)=>tone(m,t+i*.09,.9,'sine',.09))}
 let audioOk=false,bgmWanted=false,timer=null;
 // original progression in D: D - Bm - G - A, gentle arpeggios
