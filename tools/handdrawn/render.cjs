@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 (async () => {
-  const { svgFor, C } = await import('/tmp/hd/draw.mjs');
+  const { svgFor, C } = await import('/tmp/repo006/tools/handdrawn/draw.mjs');
   const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(C);
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 600, height: 800 } });
   for (const [i, id] of ids.entries()) {

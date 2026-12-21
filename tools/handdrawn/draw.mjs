@@ -1,24 +1,25 @@
 // 手绘风 Q 版角色生成器：输出 SVG（viewBox 300x400），铅笔描线 + 水彩质感滤镜
-const INK = '#3a2a22';
-const S = `stroke="${INK}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
+const INK = '#2e2a4a';
+const S = `stroke="${INK}" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"`;
 const SKIN = '#f6d2b0', SKIN_D = '#e9b892';
 
 const defs = seed => `<defs>
 <filter id="hd" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
- <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${seed}" result="n"/>
- <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
- <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="3" seed="${seed + 5}" result="blot"/>
- <feColorMatrix in="blot" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 0.6" result="bl"/>
- <feComposite in="bl" in2="d" operator="in" result="bli"/>
- <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="${seed + 9}" result="g"/>
- <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.22  0 0 0 0.5 -0.12" result="gc"/>
- <feComposite in="gc" in2="d" operator="in" result="gi"/>
- <feMerge><feMergeNode in="d"/><feMergeNode in="bli"/><feMergeNode in="gi"/></feMerge>
+ <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="${seed}" result="n"/>
+ <feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G" result="d0"/>
+ <feColorMatrix in="d0" type="saturate" values="1.45" result="d"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.035 0.42" numOctaves="2" seed="${seed + 3}" result="st"/>
+ <feColorMatrix in="st" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4.2 0 0 0 -1.35" result="mask"/>
+ <feComposite in="d" in2="mask" operator="in" result="wax"/>
+ <feTurbulence type="fractalNoise" baseFrequency="0.5 0.08" numOctaves="1" seed="${seed + 9}" result="g"/>
+ <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -0.62" result="gc"/>
+ <feComposite in="gc" in2="wax" operator="in" result="gi"/>
+ <feMerge><feMergeNode in="wax"/><feMergeNode in="gi"/></feMerge>
 </filter>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>`;
 
-const wrap = (body, seed = 3) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="600" height="800">${defs(seed)}<g filter="url(#hd)">${body}</g></svg>`;
+const wrap = (body, seed = 3) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="600" height="800">${defs(seed)}<g filter="url(#hd)"><g transform="translate(150 210) scale(.9) rotate(${(seed * 37 % 9) - 4}) translate(-150 -210)">${body}</g></g></svg>`;
 
 // ---------- 部件 ----------
 const ears = (skin) => `<path d="M92 132 L58 112 L96 150 Z" fill="${skin}" ${S}/><path d="M208 132 L242 112 L204 150 Z" fill="${skin}" ${S}/>`;
