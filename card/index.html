@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你今天是什么塞尔达</title>
+<meta name="claude:search" content="一张刮刮卡式的兴趣卡：用手指刮开银色涂层，抽出时之笛、姆吉拉的假面、梦幻沙漏、智慧的再现里的一位角色。下方是维基风格的人物图鉴，按作品和发售年份分组，收集刮开过的卡片。抽卡、收集图鉴、粉丝向小游戏。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#11131c);--card:light-dark(#fff,#1b1e2b);--ink:light-dark(#1b1f2e,#e9ecf5);--mute:light-dark(#5d6478,#9aa1b6);--line:light-dark(#dfe3ee,#2c3042);--deep:#16203f;--gold:#e8b931;--sky:#7cc4d8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"ZCOOL XiaoWei","Noto Serif SC",serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 22px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{background:radial-gradient(120% 80% at 50% 0%,#2b3b74,var(--deep) 60%,#0c1229);color:#f3f1e8;padding:36px 16px 44px;text-align:center}
+.hero h1{font-size:clamp(32px,8vw,50px);color:#fff}
+.hero p{color:#c9d1ea;margin:10px 0 24px}
+.stage{position:relative;width:min(340px,86vw);aspect-ratio:3/4.3;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px #0008,0 0 0 2px #e8b93166;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
+.stage canvas.done{opacity:0;pointer-events:none}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;color:#1b1f2e;text-align:left}
+.face .art{flex:1}
+.face .txt{padding:14px 18px 18px}
+.face h3{font-size:30px}
+.face small{color:#5d6478;display:block;margin:2px 0 6px}
+.face p{margin:0;font-size:14px;line-height:1.55;color:#333a4d}
+.art svg{width:100%;height:100%;display:block}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{background:var(--gold);color:#1b1f2e;font-weight:700}
+.ghost{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #ffffff55}
+.hint{font-size:13px;color:#9fa9c9;margin-top:14px;min-height:1.4em}
+.new{display:inline-block;background:var(--gold);color:#1b1f2e;font-size:12px;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:3px;font-family:"Noto Sans SC",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:36px 16px 60px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--line);padding-bottom:14px}
+.top h2{font-size:clamp(30px,6vw,42px)}
+.prog{font-size:15px;color:var(--mute)}.prog b{font-size:28px;color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:6px;width:220px;max-width:100%;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.scroll a.off{color:var(--mute);opacity:.6}
+.filter{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);min-height:44px}
+.filter input{width:20px;height:20px;accent-color:var(--gold)}
+section{margin-top:34px;scroll-margin-top:16px}
+section header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;border-left:6px solid var(--c);padding-left:12px}
+section h3{font-size:26px}
+section header span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item .art{aspect-ratio:4/3}
+.item .b{padding:10px 14px 14px}
+.item h4{margin:0;font-size:18px}
+.item .meta{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.item p{margin:0;font-size:14px;line-height:1.55}
+.lock .art{display:grid;place-items:center;background:repeating-linear-gradient(45deg,var(--line) 0 8px,transparent 8px 16px);color:var(--mute);font-size:40px;font-family:"ZCOOL XiaoWei",serif}
+.lock h4{color:var(--mute)}
+.empty{color:var(--mute);margin-top:30px}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.art{position:relative;overflow:hidden;background:#222}
+.art>svg{position:absolute;inset:0}.art img.pic{position:absolute;inset:6% 6% 4%;width:88%;height:90%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 10px #0006)}
+.lock{border-color:var(--line)}
+.cover{width:66px;height:88px;object-fit:cover;border-radius:4px;border:1px solid var(--gold);align-self:center}
+.music{position:absolute;top:14px;right:14px;background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #ffffff55;font-size:14px;padding:0 16px}
+.music[aria-pressed=true]{background:var(--gold);color:#1b1f2e}
+/* original metal frame */
+.fr{--m:linear-gradient(135deg,#fff1b8 0%,#d9a43a 18%,#7c4d12 34%,#f2d27a 50%,#a8711f 66%,#5e3a0c 82%,#e8c464 100%);position:relative;padding:8px;border-radius:24px;background:var(--m);box-shadow:0 0 0 1.5px #2a1805,0 0 0 4px #e9c86a55,0 22px 50px #000a}
+.fr::before{content:"";position:absolute;inset:4px;border-radius:20px;border:1px solid #fff3c499;pointer-events:none;z-index:4}
+.fr .stage{border-radius:16px;box-shadow:0 0 0 2px #2a1805,0 0 0 3px #f6dc8f,inset 0 0 0 1px #0004}
+.fr.hero-fr{width:min(356px,90vw);margin:0 auto}
+.fr.hero-fr .stage{width:100%}
+.cn{position:absolute;width:64px;height:64px;z-index:5;pointer-events:none;overflow:visible}
+.cn.tl{left:-10px;top:-10px}.cn.tr{right:-10px;top:-10px;transform:scaleX(-1)}.cn.bl{left:-10px;bottom:-10px;transform:scaleY(-1)}.cn.br{right:-10px;bottom:-10px;transform:scale(-1)}
+.stud{position:absolute;width:18px;height:18px;z-index:5;pointer-events:none;background:var(--m);transform:rotate(45deg);box-shadow:0 0 0 1.5px #2a1805,inset 0 0 0 3px #00000022}
+.stud::after{content:"";position:absolute;inset:5px;background:var(--c,#2b8a5e);box-shadow:inset 1px 1px 0 #fff8,0 0 0 1px #2a1805}
+.stud.t{top:-6px;left:calc(50% - 9px)}.stud.b{bottom:-6px;left:calc(50% - 9px)}.stud.l{left:-6px;top:calc(50% - 9px)}.stud.r{right:-6px;top:calc(50% - 9px)}
+.face .txt{position:relative;background:linear-gradient(#fffdf6,#f5ecd6);border-top:3px solid #b8862b;box-shadow:inset 0 3px 0 #fff3c4}
+.face .txt::before{content:"";position:absolute;top:-10px;left:calc(50% - 8px);width:16px;height:16px;transform:rotate(45deg);background:var(--c,#2b8a5e);border:2px solid #b8862b;box-shadow:0 0 0 2px #fffdf6}
+.face h3{color:#2a1805}
+.item{position:relative;overflow:visible;border:0;padding:5px;border-radius:18px;background:linear-gradient(135deg,#f6dd8e,#b07a22 35%,#f0d27c 55%,#8a5a16);box-shadow:0 0 0 1px #2a1805,0 8px 20px #0003}
+.item>.art,.item>.b{background:var(--card)}
+.item>.art{border-radius:13px 13px 0 0;overflow:hidden;box-shadow:inset 0 0 0 1px #0003}
+.item>.b{border-radius:0 0 13px 13px;border-top:2px solid #b8862b;flex:1}
+.item .cn{width:34px;height:34px}
+.item .cn.tl{left:-6px;top:-6px}.item .cn.tr{right:-6px;top:-6px}.item .cn.bl{left:-6px;bottom:-6px}.item .cn.br{right:-6px;bottom:-6px}
+.lock{filter:saturate(.15);opacity:.75}
+@media(prefers-reduced-motion:reduce){.stage canvas{transition:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <svg class="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1229"/><stop offset=".55" stop-color="#25356b"/><stop offset="1" stop-color="#5c4a7a"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+    <rect width="800" height="600" fill="url(#sky)"/>
+    <g fill="#fff" id="stars"></g>
+    <circle cx="640" cy="110" r="90" fill="url(#glow)"/><circle cx="640" cy="110" r="30" fill="#fff4cf"/>
+    <path d="M0 430 Q120 360 240 410 T480 390 T800 400 V600 H0z" fill="#2d3a6e"/>
+    <path d="M0 480 Q160 420 320 470 T640 450 T800 470 V600 H0z" fill="#22305c"/>
+    <path d="M0 530 Q200 490 400 525 T800 515 V600 H0z" fill="#16203f"/>
+    <path d="M560 470 l20-60 20 60z M590 470 l14-42 14 42z" fill="#1a2550"/>
+  </svg>
+  <button class="music" id="music" aria-pressed="false">背景音乐 开</button>
+  <h1>你今天是什么塞尔达？</h1>
+  <p>用手指刮开银色涂层，看看海拉鲁今天派谁来找你</p>
+  <div class="fr hero-fr" id="heroFr"><div class="stage" id="stage">
+    <div class="face" id="face"></div>
+    <canvas id="foil" aria-label="刮刮卡涂层，按住拖动即可刮开"></canvas>
+  </div>
+  </div>
+  <div class="hint" id="hint">按住卡片来回涂抹，刮开一半就会揭晓</div>
+  <div class="acts">
+    <button class="btn" id="again">再刮一张</button>
+    <button class="ghost" id="skip">直接揭晓</button>
+  </div>
+</div>
+
+<main>
+  <div class="top">
+    <div>
+      <h2>海拉鲁人物图鉴</h2>
+      <div class="filter"><input type="checkbox" id="only"><label for="only">只看已刮开的卡片</label></div>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+  <nav class="scroll" id="nav" aria-label="按作品跳转"></nav>
+  <div id="wiki"></div>
+  <footer>非官方粉丝作品，与任天堂无关。卡框、背景和音乐为原创；角色图与封面为任天堂官方美术，版权归任天堂所有；年份为日本首发年份。收集记录只保存在本机浏览器里。</footer>
+</main>
+
+<script>
+{
+const G=[
+ {id:'oot',t:'时之笛',en:'Ocarina of Time',y:1998,c:'#2b8a5e',ch:[
+  ['link-child','林克（小孩）','Young Link','sword','在科奇力森林长大的海利亚少年，带着妖精搭档踏上冒险。'],
+  ['navi','娜薇','Navi','star','陪伴林克的妖精搭档，在科奇力森林和他第一次相遇，一路提醒他注意周围。'],
+  ['zelda-oot','萨尔达','Princess Zelda','crown','海拉鲁王国的公主，在城堡中庭与林克相遇，早早察觉到加侬多夫的野心。'],
+  ['link-adult','林克（成人）','Adult Link','sword','拔出大师之剑后沉睡七年，醒来成为时之勇者。'],
+  ['ganondorf','加侬多夫','Ganondorf','gem','格鲁德族的首领，觊觎三角之力，是本作的最终反派。'],
+  ['sheik','希克','Sheik','moon','神出鬼没的希卡族青年，弹着竖琴教林克演奏旋律。'],
+  ['impa-oot','英帕','Impa','shield','希卡族战士，守护萨尔达公主的乳母，后来成为暗之贤者。'],
+  ['ruto','露朵','Princess Ruto','drop','卓拉族的公主，任性又直率，后来成为水之贤者。'],
+  ['darunia','达鲁尼亚','Darunia','shield','鼓隆族的首领，被族人尊称为大哥，后来成为火之贤者。'],
+  ['nabooru','娜波露','Nabooru','bolt','格鲁德族的女盗贼，看不惯加侬多夫的作风，后来成为魂之贤者。'],
+  ['rauru','劳鲁','Rauru','sun','光之神殿里的贤者，把光之勋章交给林克。'],
+  ['kaepora','凯波拉·格博拉','Kaepora Gaebora','feather','学识渊博的猫头鹰，常在路口给林克指点方向。'],
+  ['epona','伊波娜','Epona','leaf','在牧场长大的骏马，只要吹起她的歌就会奔来。'],
+  ['deku-scrub','德库果','Deku Scrub','leaf','躲在草丛里吐种子的小家伙，打败后会乖乖说出情报。'],
+  ['deku-baba','德库巴巴','Deku Baba','leaf','森林里张着大嘴的食人植物。'],
+  ['stalfos','骷髅战士','Stalfos','shield','持剑举盾的骷髅剑士，是神殿里难缠的敌人。'],
+  ['cucco','咕咕鸡','Cucco','feather','海拉鲁随处可见的鸡。欺负它太多次，会招来一群同伴反击。']]},
+ {id:'mm',t:'姆吉拉的假面',en:"Majora's Mask",y:2000,c:'#7b3fa0',ch:[
+  ['link-mm','林克','Link','sword','来到异世界泰尔米纳的林克，要在三天之内阻止月亮坠落。'],
+  ['goron-link','鼓隆林克','Goron Link','shield','戴上鼓隆面具后的林克，能缩成一团高速滚动。'],
+  ['zora-link','卓拉林克','Zora Link','drop','戴上卓拉面具后的林克，在水里游得飞快，还会弹吉他。'],
+  ['fierce-deity','鬼神林克','Fierce Deity Link','bolt','戴上鬼神面具后的终极形态，只能在首领房间里变身。'],
+  ['masksalesman','幸福面具店','Happy Mask Salesman','mask','背着满满面具旅行的商人，拜托林克取回被偷走的面具。'],
+  ['majoras-mask','姆吉拉的面具','Majora\'s Mask','mask','古老仪式中使用的面具，藏着邪恶的力量。'],
+  ['moon','月亮','The Moon','moon','长着狰狞面孔的月亮，三天后就会砸向小镇。'],
+  ['tingle','汀空','Tingle','star','一心想成为妖精的大叔，飘在空中卖地图。'],
+  ['anju','Anju','Anju','star','旅馆老板的独生女，正在等待未婚夫回来。'],
+  ['gorman','Gorman团长','Gorman','star','巡回剧团的团长。'],
+  ['postman','Postman','Postman','star','守时到极点的邮差。'],
+  ['goht','Goht','Goht','bolt','雪山神殿的机械公牛首领。'],
+  ['gyorg','Gyorg','Gyorg','fish','海洋神殿里像巨大鱼类的首领。'],
+  ['twinmold','Twinmold','Twinmold','eye','石塔神殿的双头巨虫首领。']]},
+ {id:'ph',t:'梦幻沙漏',en:'Phantom Hourglass',y:2007,c:'#1f7a9c',ch:[
+  ['linebeck','Linebeck','Linebeck','fish','嘴上爱钱又怕事的船长，载着林克在大海上航行。'],
+  ['cyclok','Cyclok','Cyclok','drop','藏在旋风里的风之神殿首领。'],
+  ['anouki','Anouki','Anouki','star','生活在冰雪小岛上、头顶长着鹿角的族群。'],
+  ['crayk','Crayk','Crayk','shield','背着巨大外壳的勇气神殿首领。']]},
+ {id:'eow',t:'智慧的再现',en:'Echoes of Wisdom',y:2024,c:'#cf5a86',ch:[
+  ['tri','托力','Tri','star','来自异空间的小精灵，赠予萨尔达复制之力，一路陪伴她冒险。'],
+  ['king','海拉鲁国王','King of Hyrule','crown','萨尔达的父亲，被突然出现的裂缝吞没而失踪。'],
+  ['impa-eow','英帕','Impa','shield','萨尔达的乳母和守护者，一直照顾着公主。'],
+  ['minister','左坦丽大臣','Minister','book','戴着红框眼镜的海拉鲁大臣。'],
+  ['general','右基将军','General','shield','海拉鲁王国的将军，听从国王调遣。'],
+  ['fairy','大妖精','Great Fairy','feather','住在海利亚湖的大妖精，长着蝴蝶般的翅膀。'],
+  ['kushah','库夏','Kushah','note','海卓拉族的族长，抱着一把竖琴。'],
+  ['dorado','多拉多','Dorado','note','河卓拉族的族长，扛着巨大的喇叭。'],
+  ['dalston','达尔斯通','Dalston','book','随身带着一块石板的鼓隆族人。'],
+  ['tona','透娜','Tona','bolt','格鲁德族的年轻战士。'],
+  ['dampe','丹培','Dampé','book','热爱发明的老爷爷。'],
+  ['lubeli','卢贝里','Lubeli','eye','戴着螺旋眼镜的老人家。'],
+  ['conde','孔德','Conde','sun','裹着厚厚羊毛、提着灯笼的小家伙。'],
+  ['stamp','纪念章侠','Stamp Guy','star','热爱收集纪念章的怪人，总从意想不到的地方冒出来。'],
+  ['deku-merchant','小贩果','Deku Merchant','leaf','摆摊做生意的德库族商人。'],
+  ['deku-eow','德库果','Deku Scrubs','leaf','三五成群的德库族小家伙。'],
+  ['bunjiro','邦吉罗','Bunjiro','star','长耳朵的圆滚滚小动物。'],
+  ['moblin','莫力布林','Moblin','gem','闻到肉香就会凑过来的猪头怪物。'],
+  ['ganon','加侬','Ganon','gem','以魔兽姿态出现的魔王，萨尔达的宿敌。']]}
+];
+const M={
+ sword:'M48 12l2-7 2 7v50h-4z M34 62h32v6H34z M47 68h6v14h-6z M43 82h14v7H43z',
+ crown:'M14 70L20 28l16 22 14-28 14 28 16-22 6 42z M14 76h72v9H14z',
+ eye:'M6 50C26 20 74 20 94 50 74 80 26 80 6 50z M50 34a16 16 0 1 0 .01 0z',
+ bolt:'M58 6L20 56h24L36 94l44-54H56z',
+ note:'M38 22l44-10v56a11 9 0 1 1-8-8V30l-28 6v40a11 9 0 1 1-8-8z',
+ fish:'M8 50C26 26 58 26 74 50 58 74 26 74 8 50z M72 50l20-19v38z',
+ gem:'M30 12h40l20 24-40 56-40-56z',
+ leaf:'M50 8C82 28 84 68 50 92 16 68 18 28 50 8z',
+ moon:'M62 10a40 40 0 1 0 28 56 32 32 0 1 1-28-56z',
+ mask:'M12 28c18-9 58-9 76 0 2 30-16 56-38 60-22-4-40-30-38-60z M28 44a9 7 0 1 0 18 0 9 7 0 1 0-18 0z M54 44a9 7 0 1 0 18 0 9 7 0 1 0-18 0z',
+ star:'M50 6l12 31h33L68 57l10 33-28-20-28 20 10-33L5 37h33z',
+ drop:'M50 8c15 25 28 42 28 58a28 28 0 0 1-56 0c0-16 13-33 28-58z',
+ sun:'M50 4l6 24 18-16-8 24 24-2-20 14 20 14-24-2 8 24-18-16-6 24-6-24-18 16 8-24-24 2 20-14-20-14 24 2-8-24 18 16z',
+ feather:'M80 10C46 16 24 44 22 82l-4 10 7-2c14-19 36-24 46-40-10 2-16 2-20 0 12-4 20-10 24-20-8 2-14 2-18 0 10-4 18-10 23-20z',
+ shield:'M50 6l38 13c0 38-15 62-38 75C27 81 12 57 12 19z',
+ book:'M10 22c18-7 32-5 40 4 8-9 22-11 40-4v60c-18-6-32-4-40 5-8-9-22-11-40-5z',
+ staff:'M46 34h8v60h-8z M50 4a15 15 0 1 0 .01 0z M36 34h28v6H36z'
+};
+const ALL=[];G.forEach(g=>g.ch.forEach(([id,n,en,m,d])=>ALL.push({id,n,en,m,d,g})));
+const K='zelda-scratch-v1';
+let S={got:[],cur:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+S.got=S.got.filter(i=>ALL.some(c=>c.id===i));
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+const art=(c,bg)=>{const k=c.id,a=c.g.c;return`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(a,50)}"/><stop offset="1" stop-color="${shade(a,-60)}"/></linearGradient></defs>
+<rect width="400" height="300" fill="url(#g${k})"/>
+<g fill="none" stroke="#fff" stroke-opacity=".18"><circle cx="200" cy="150" r="120"/><circle cx="200" cy="150" r="95" stroke-dasharray="4 8"/><circle cx="200" cy="150" r="150"/></g>
+${bg?"":`<text x="18" y="282" font-size="120" fill="#fff" fill-opacity=".12" font-family="ZCOOL XiaoWei,serif">${c.n[0]}</text>`}
+${bg?"":`<path transform="translate(140 90) scale(1.2)" d="${M[c.m]}" fill="#fff" fill-rule="evenodd" fill-opacity=".92"/>`}</svg>`};
+const CN=['tl','tr','bl','br'].map(p=>`<svg class="cn ${p}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gm${p}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".4" stop-color="#d9a43a"/><stop offset=".7" stop-color="#7c4d12"/><stop offset="1" stop-color="#f2d27a"/></linearGradient></defs><g fill="url(#gm${p})" stroke="#2a1805" stroke-width="1.4" stroke-linejoin="round"><path d="M4 4h30l-6 6H10v18l-6 6z"/><path d="M14 40c-6-10-2-24 10-26 8-1 13 4 12 10-1 5-6 7-9 4-2-2-1-5 2-5-1-3-6-3-9 0-5 5-4 12 0 17z"/><path d="M40 14c-10-6-24-2-26 10"  fill="none" stroke-width="3.2" stroke="#2a1805"/><path d="M40 14c-10-6-24-2-26 10" fill="none" stroke="url(#gm${p})" stroke-width="1.8"/><path d="M44 8c4 2 6 6 4 10-3-1-5-4-4-10zM8 44c2 4 6 6 10 4-1-3-4-5-10-4z"/></g><circle cx="13" cy="13" r="6.5" fill="var(--c,#2b8a5e)" stroke="#2a1805" stroke-width="1.4"/><circle cx="11" cy="11" r="2" fill="#fff" opacity=".75"/></svg>`).join('')+['t','b','l','r'].map(p=>`<i class="stud ${p}"></i>`).join('');
+const CNs=CN.replace(/<i class="stud[^>]*><\/i>/g,'');
+const pic=c=>`${art(c,1)}<img class="pic" data-id="${c.id}" src="img/${c.id}.webp" alt="${c.n}">`;
+const meta=c=>`${c.g.y}年发售的《${c.g.t}》`;
+
+/* scratch card */
+const cv=$('foil'),ctx=cv.getContext('2d'),stage=$('stage');
+let drawing=false,revealed=false,moves=0,last=null;
+function pick(){const left=ALL.filter(c=>!S.got.includes(c.id));const pool=left.length?left:ALL;return pool[Math.floor(Math.random()*pool.length)].id}
+function paintFoil(){
+ const r=stage.getBoundingClientRect(),d=devicePixelRatio||1;
+ cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);
+ const w=r.width,h=r.height,gr=ctx.createLinearGradient(0,0,w,h);
+ gr.addColorStop(0,'#c9ccd6');gr.addColorStop(.45,'#f4f5f9');gr.addColorStop(.55,'#b6bac6');gr.addColorStop(1,'#e2e4ea');
+ ctx.globalCompositeOperation='source-over';ctx.fillStyle=gr;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='rgba(120,126,145,.25)';ctx.font='16px "ZCOOL XiaoWei",serif';
+ for(let y=24;y<h;y+=40)for(let x=(y/40%2)*40-20;x<w;x+=80)ctx.fillText('海拉鲁',x,y);
+ ctx.fillStyle='#4a5068';ctx.textAlign='center';ctx.font='30px "ZCOOL XiaoWei",serif';ctx.fillText('刮开看看',w/2,h/2);
+ ctx.font='14px "Noto Sans SC",sans-serif';ctx.fillText('今天的你是哪位海拉鲁居民？',w/2,h/2+30);
+ ctx.globalCompositeOperation='destination-out';ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=46;
+}
+function newCard(){
+ S.cur=pick();save();revealed=false;
+ const c=ALL.find(x=>x.id===S.cur);
+ $('face').innerHTML=`<div class="art">${pic(c)}</div><div class="txt"><h3>${c.n}</h3><small>${meta(c)} · ${c.en}</small><p>${c.d}</p></div>`;
+ cv.classList.remove('done');$('heroFr').style.setProperty('--c',c.g.c);paintFoil();$('hint').textContent='按住卡片来回涂抹，刮开一半就会揭晓';
+}
+function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function scratch(p){scrSound();ctx.beginPath();ctx.moveTo(...(last||p));ctx.lineTo(...p);ctx.stroke();last=p;if(++moves%8===0)check()}
+function check(){
+ const {width:w,height:h}=cv,data=ctx.getImageData(0,0,w,h).data;let clear=0,n=0;
+ for(let i=3;i<data.length;i+=4*37){n++;if(data[i]<40)clear++}
+ if(clear/n>.5)reveal();
+}
+function reveal(){
+ if(revealed)return;revealed=true;cv.classList.add('done');chime();
+ const c=ALL.find(x=>x.id===S.cur),fresh=!S.got.includes(c.id);
+ if(fresh)S.got.push(c.id);save();
+ $('hint').innerHTML=fresh?`新卡片！已收进图鉴：${c.g.t} · ${c.n}`:`这张之前刮到过，图鉴里已经有啦`;
+ render();
+}
+cv.addEventListener('pointerdown',e=>{if(revealed)return;drawing=true;last=null;cv.setPointerCapture(e.pointerId);scratch(pos(e))});
+cv.addEventListener('pointermove',e=>{if(drawing)scratch(pos(e))});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{if(drawing){drawing=false;check()}}));
+$('again').addEventListener('click',newCard);
+$('skip').addEventListener('click',reveal);
+const ro=new ResizeObserver(()=>{if(!revealed)paintFoil()});ro.observe(stage);
+
+/* wiki */
+function render(){
+ const only=$('only').checked,got=S.got.length;
+ $('prog').innerHTML=`已收集 <b>${got}</b> / ${ALL.length}<div class="bar"><i style="width:${got/ALL.length*100}%"></i></div>`;
+ $('nav').innerHTML=G.map(g=>{const n=g.ch.filter(c=>S.got.includes(c[0])).length;return`<a href="#${g.id}" class="${n?'':'off'}">${g.y} ${g.t} ${n}/${g.ch.length}</a>`}).join('');
+ const html=G.map(g=>{
+  const list=ALL.filter(c=>c.g===g&&(!only||S.got.includes(c.id)));
+  if(!list.length)return'';
+  return`<section id="${g.id}" style="--c:${g.c}"><header><img class="cover" src="img/cover-${g.id}.jpg" alt="${g.t}封面"><h3>${g.t}</h3><span>${g.en} · ${g.y}年</span></header><div class="grid">${list.map(c=>S.got.includes(c.id)
+   ?`<article class="item" style="--c:${g.c}">${CNs}<div class="art">${pic(c)}</div><div class="b"><h4>${c.n}${c.id===S.cur&&revealed?'<span class="new">今日</span>':''}</h4><div class="meta">${meta(c)}里的${c.n}</div><p>${c.d}</p></div></article>`
+   :`<article class="item lock">${CNs}<div class="art">?</div><div class="b"><h4>尚未刮开</h4><div class="meta">${g.y}年 · 《${g.t}》</div><p>去上面刮刮卡碰碰运气吧。</p></div></article>`).join('')}</div></section>`}).join('');
+ $('wiki').innerHTML=html||'<p class="empty">还没有刮开任何卡片。回到上面刮一张吧！</p>';
+}
+$('only').addEventListener('change',render);
+addEventListener('claude:export',e=>e.detail.setRows('#wiki',ALL.filter(c=>S.got.includes(c.id)).map(c=>({作品:c.g.t,年份:c.g.y,角色:c.n,介绍:c.d}))));
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;if(t.classList.contains('pic')){const c=ALL.find(x=>x.id===t.dataset.id);if(c)t.parentNode.innerHTML=art(c)}else if(t.classList.contains('cover'))t.remove()},true);
+$('stars').innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${(i*137.5)%800}" cy="${(i*71.3)%340}" r="${i%5?1:1.8}" opacity="${.3+(i%7)/10}"/>`).join('');
+
+/* original audio: WebAudio synth, no samples */
+let AC=null,bgm=null,noiseBuf=null;
+const ac=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noiseBuf=b}if(AC.state==='suspended')AC.resume();return AC};
+const hz=m=>440*2**((m-69)/12);
+function tone(m,t,len,type='triangle',vol=.08,dest){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(dest||a.destination);o.start(t);o.stop(t+len+.05)}
+let lastScr=0;
+function scrSound(){if(!AC||!bgmWanted&&!audioOk)return;const a=AC,now=a.currentTime;if(now-lastScr<.06)return;lastScr=now;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=2500+Math.random()*1500;g.gain.value=.05;s.connect(f).connect(g).connect(a.destination);s.start(now,0,.07)}
+function chime(){if(!audioOk)return;const t=ac().currentTime;[74,78,81,86,90].forEach((m,i)=>tone(m,t+i*.09,.9,'sine',.09))}
+let audioOk=false,bgmWanted=false,timer=null;
+// original progression in D: D - Bm - G - A, gentle arpeggios
+const prog=[[62,66,69,74],[59,62,66,71],[55,59,62,67],[57,61,64,69]],pat=[0,1,2,3,2,1,2,3];
+const melody=[78,76,74,76,78,81,78,null,76,74,71,74,76,null,74,null,74,76,78,79,78,76,74,71,73,74,76,null,69,null,null,null];
+let step=0,nextT=0;
+function sched(){const a=ac(),beat=.28;while(nextT<a.currentTime+.6){const ch=prog[Math.floor(step/8)%4];tone(ch[pat[step%8]]-12,nextT,.5,'triangle',.05);if(step%8===0)tone(ch[0]-24,nextT,2.2,'sine',.06);const m=melody[step%32];if(m&&Math.floor(step/32)%2===1)tone(m,nextT,.45,'square',.018);step++;nextT+=beat}}
+$('music').addEventListener('click',e=>{bgmWanted=!bgmWanted;audioOk=true;const b=e.currentTarget;b.setAttribute('aria-pressed',bgmWanted);b.textContent=bgmWanted?'背景音乐 关':'背景音乐 开';if(bgmWanted){nextT=ac().currentTime+.1;timer=setInterval(sched,150)}else clearInterval(timer)});
+stage.addEventListener('pointerdown',()=>{audioOk=true;ac()});
+$('heroFr').insertAdjacentHTML('beforeend',CN);
+newCard();render();
+document.fonts?.ready.then(()=>{if(!revealed)paintFoil()});
+}
+</script>
+</body>
+</html>
